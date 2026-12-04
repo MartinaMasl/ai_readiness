@@ -8,3 +8,7 @@ __pycache__/
 python_modules/
 .dev.vars
 .venv-workers/
+
+# Study results with respondents' free-text answers: never commit
+thesis/metrics_results.md
+thesis/metrics_without_*.md
