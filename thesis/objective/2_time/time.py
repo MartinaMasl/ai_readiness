@@ -1,30 +1,26 @@
 """
-Input csv
-Test: two-sided Wilcoxon signed-rank test for paired samples,
-normal approximation with continuity and tie correction (numiqo settings).
-Effect size: r = |z| / sqrt(N), z without continuity correction.
-Required packages:  pip install pandas scipy
+Table 4.5: active time of both formats in minutes and the time by role.
+
+Input: time.csv, one row per respondent, with the columns respondent, role,
+chatbot, questionnaire (active time in minutes).
+
+Test: two-sided Wilcoxon signed-rank test for paired samples, normal
+approximation with continuity and tie correction, pairs with zero
+difference excluded. Effect size r = |z| / sqrt(N), z without continuity
+correction, N = number of pairs.
 """
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-from scipy.stats import rankdata, norm
+from scipy.stats import norm, rankdata
 
-HERE = Path(__file__).parent       # CSV files are read from the script's folder
-
-# ============ SETTINGS ============
-FILE = "time.csv"
-COL_ID = "respondent"
-COL_ROLE = "role"
-COL_CHAT = "chatbot"
-COL_QUEST = "questionnaire"
-CSV_SEP = ","                  
-CSV_DECIMAL = "."                
+FILE = Path(__file__).parent / "time.csv"
 
 
 def wilcoxon_normal(a, b):
+    """Two-sided p-value and effect size r of the Wilcoxon signed-rank test."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     N = len(a)
     d = a - b
@@ -48,15 +44,8 @@ def med_range(x):
     return f"{np.median(x):.2f} [{np.min(x):.2f}–{np.max(x):.2f}]"
 
 
-df = pd.read_csv(HERE / FILE, sep=CSV_SEP, decimal=CSV_DECIMAL)
-for c in (COL_CHAT, COL_QUEST):
-    df[c] = pd.to_numeric(df[c], errors="coerce")
-n_all = len(df)
-df = df.dropna(subset=[COL_CHAT, COL_QUEST]).reset_index(drop=True)
-if len(df) < n_all:
-    print(f"! dropped {n_all - len(df)} incomplete pair(s)")
-
-a, b = df[COL_CHAT].to_numpy(), df[COL_QUEST].to_numpy()
+df = pd.read_csv(FILE)
+a, b = df["chatbot"].to_numpy(), df["questionnaire"].to_numpy()
 d = a - b
 p, r = wilcoxon_normal(a, b)
 
@@ -73,6 +62,5 @@ print(f"Mean difference: {d.mean():.1f} min "
       f"(chatbot took {a.mean() / b.mean():.1f}x as long on average)")
 print(f"Chatbot longer for {(d > 0).sum()}/{len(d)} respondents")
 
-if COL_ROLE in df:
-    print("\nMean time by role (minutes)")
-    print(df.groupby(COL_ROLE)[[COL_CHAT, COL_QUEST]].mean().round(1).to_string())
+print("\nMean time by role (minutes)")
+print(df.groupby("role")[["chatbot", "questionnaire"]].mean().round(1).to_string())

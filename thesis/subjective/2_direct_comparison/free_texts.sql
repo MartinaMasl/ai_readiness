@@ -5,8 +5,8 @@
 -- reason       X2 "Why do you prefer this format?"
 -- improvement  X4 "What would you change or add to make either format better?"
 --
--- The answers are verbatim and may name organizations, so free_texts.csv
--- is in .gitignore and must not be committed.
+-- The answers are verbatim, so free_texts.csv is excluded from the
+-- repository (.gitignore).
 --
 -- Complete respondents only (see ../../objective/1_agreement/subdimension_levels.sql).
 

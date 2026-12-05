@@ -9,7 +9,16 @@ The structure of the repository is as follows:
   - prompt_drafts/ – revised version of the check prompt prepared after data collection; not used in the study.
   - wrangler.jsonc – deployment configuration (database, model and its settings).
   - pyproject.toml – list of libraries required to run the application.
-- thesis/ – statistical analysis: Python scripts for the Wilcoxon tests of the scores and the active time, and the data exported from the database as CSV files.
+- thesis/ – data and statistical analysis of the study. Each metric has its own folder with an SQL query (.sql) that selects the data from the database and the exported data (.csv).
+  - objective/ – metrics calculated from the data stored by the application.
+    - 1_agreement/ – levels of the subdimensions and dimension and overall scores of both formats; Python script for the Wilcoxon tests of the scores.
+    - 2_time/ – active time of both assessments; Python script for the Wilcoxon test of the time.
+    - 3_conversation/ – course of the conversation with the chatbot: questions, follow-up questions, clarifications, redirects, and the respondent's messages and words.
+    - 4_order/ – order of the formats, overall scores of the first and the second assessment, and whether the first report was viewed.
+  - subjective/ – metrics from the comparison questionnaire.
+    - 1_ratings_per_format/ – ratings of both formats on the 7-point scales.
+    - 2_direct_comparison/ – preferred format and the report judged more accurate. The respondents' free-text answers are not included.
+  - run_query.py – script that runs an SQL query on the database and saves the result as a CSV file.
 - design/ – design drafts of the page layouts.
-- CLAUDE.md – project specification and working rules used during development.
+- claude.md – project specification and working rules used during development.
 - README.md – documentation of the application and instructions for running it.

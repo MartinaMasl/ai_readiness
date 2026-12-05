@@ -1,14 +1,13 @@
 """
-Runs a SELECT from a .sql file on the study database (Cloudflare D1) and
-saves the result as a CSV file with the same name next to it,
+Runs the SELECT in a .sql file on the study database (Cloudflare D1) and
+saves the result as a CSV file with the same name in the same folder,
 e.g. objective/2_time/time.sql -> objective/2_time/time.csv.
 
-Usage (from any folder):
+Usage:
     python thesis/run_query.py thesis/objective/2_time/time.sql
     python thesis/run_query.py --all          (every .sql file in thesis/)
 
-Needs the worker's tools (uv, pywrangler) and a Cloudflare login
-(wrangler login). 
+Requires uv and pywrangler from worker/ and a Cloudflare login.
 """
 import csv
 import json
@@ -22,7 +21,7 @@ DATABASE = "ai-readiness"
 
 
 def run(sql_file: Path) -> Path:
-    # Comment lines are dropped: a command starting with "--" would be read as an option.
+    # Comment lines are removed, because a command starting with "--" is read as an option.
     sql = "\n".join(line for line in sql_file.read_text(encoding="utf-8").splitlines()
                     if not line.lstrip().startswith("--")).strip()
     command = ["uv", "run", "pywrangler", "d1", "execute", DATABASE,
@@ -30,9 +29,8 @@ def run(sql_file: Path) -> Path:
     result = subprocess.run(command, cwd=WORKER, capture_output=True, text=True)
     if result.returncode != 0:
         sys.exit(f"{sql_file.name} failed:\n{result.stdout}\n{result.stderr}")
-    output = result.stdout
-    # pywrangler prints an info line first; the JSON starts at the first line beginning with "[".
-    lines = output.splitlines()
+    # The JSON output starts at the first line beginning with "[".
+    lines = result.stdout.splitlines()
     start = next(i for i, line in enumerate(lines) if line.startswith("["))
     rows = json.loads("\n".join(lines[start:]))[-1]["results"]
     out = sql_file.with_suffix(".csv")

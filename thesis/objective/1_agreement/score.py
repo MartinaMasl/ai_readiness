@@ -1,62 +1,38 @@
 """
-Table 4.4 – Dimension and overall scores by format, plus the
-respondent-level and role figures for the overall score.
+Table 4.4: dimension and overall scores of both formats, the difference
+per respondent and the overall score by role.
 
-Input: dimension_scores.csv (from dimension_scores.sql), one row per
-respondent and dimension, with columns
-    respondent, role, dimension, chatbot, questionnaire
+Input: dimension_scores.csv, one row per respondent and dimension, with the
+columns respondent, role, dimension, chatbot, questionnaire.
 
-Test: two-sided Wilcoxon signed-rank test for paired samples,
-normal approximation with continuity and tie correction, zero
-differences dropped (same settings as numiqo).
-Effect size: r = |z| / sqrt(N), z without continuity correction,
-N = number of pairs.
-
-Required packages:  pip install pandas scipy
+Test: two-sided Wilcoxon signed-rank test for paired samples, normal
+approximation with continuity and tie correction, pairs with zero
+difference excluded. Effect size r = |z| / sqrt(N), z without continuity
+correction, N = number of pairs. Bonferroni correction for the five tests.
 """
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-from scipy.stats import rankdata, norm
+from scipy.stats import norm, rankdata
 
-HERE = Path(__file__).parent       # CSV files are read from the script's folder
-
-# ============ SETTINGS ============
-FILE = "dimension_scores.csv"
-DIMENSIONS = ["Data", "People", "Strategy", "Technology", "Overall"]   # table rows, in order
-COL_DIM = "dimension"
-COL_ID = "respondent"
-COL_ROLE = "role"
-COL_CHAT = "chatbot"
-COL_QUEST = "questionnaire"
-CSV_SEP = ","                    # ";" if Excel exported with semicolons
-CSV_DECIMAL = "."                # "," if decimals use commas
+FILE = Path(__file__).parent / "dimension_scores.csv"
+DIMENSIONS = ["Data", "People", "Strategy", "Technology", "Overall"]
 ALPHA = 0.05
 
 
 def to_level(score):
+    """Maturity level: the score rounded down."""
     return np.floor(score + 1e-9)
 
 
-def load(dimension):
-    df = pd.read_csv(HERE / FILE, sep=CSV_SEP, decimal=CSV_DECIMAL)
-    df = df[df[COL_DIM] == dimension].reset_index(drop=True)
-    for c in (COL_CHAT, COL_QUEST):
-        df[c] = pd.to_numeric(df[c], errors="coerce")
-    n = len(df)
-    df = df.dropna(subset=[COL_CHAT, COL_QUEST]).reset_index(drop=True)
-    if len(df) < n:
-        print(f"! {dimension}: dropped {n - len(df)} incomplete pair(s)")
-    return df
-
-
 def wilcoxon_normal(a, b):
+    """Two-sided p-value and effect size r of the Wilcoxon signed-rank test."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     N = len(a)
-    # Scores are thirds/twelfths, so float differences that are really equal
-    # can differ in the last digits; rounding keeps them tied in the ranking.
+    # Scores are multiples of 1/12, so equal differences can differ in the
+    # last digits of a float; rounding keeps them tied in the ranking.
     d_all = np.round(a - b, 9)
     d = d_all[d_all != 0]
     n = len(d)
@@ -78,14 +54,14 @@ def med_range(x):
     return f"{np.median(x):.2f} [{np.min(x):.2f}–{np.max(x):.2f}]"
 
 
-rows, data = [], {}
-for label in DIMENSIONS:
-    df = load(label)
-    data[label] = df
-    a, b = df[COL_CHAT].to_numpy(), df[COL_QUEST].to_numpy()
+scores = pd.read_csv(FILE)
+rows = []
+for dimension in DIMENSIONS:
+    df = scores[scores["dimension"] == dimension]
+    a, b = df["chatbot"].to_numpy(), df["questionnaire"].to_numpy()
     p, r = wilcoxon_normal(a, b)
     rows.append({
-        "": label,
+        "": dimension,
         "Chatbot, median [range]": med_range(a),
         "Questionnaire, median [range]": med_range(b),
         "Mean difference": f"{np.mean(a - b):.2f}".replace("-", "−"),
@@ -97,31 +73,31 @@ for label in DIMENSIONS:
 
 table = pd.DataFrame(rows)
 k = len(DIMENSIONS)
-sig = table.loc[table["_p"] < ALPHA / k, ""].tolist()
+significant = table.loc[table["_p"] < ALPHA / k, ""].tolist()
 
 pd.set_option("display.width", 200)
 print("Table 4.4  Dimension and overall scores by format\n")
 print(table.drop(columns="_p").to_string(index=False))
 print(f"\nBonferroni threshold ({k} tests): alpha = {ALPHA / k:.3f}")
-print("Significant after correction:", ", ".join(sig) or "none")
+print("Significant after correction:", ", ".join(significant) or "none")
 
-# ---- Respondent level, overall score ----
-if "Overall" in data:
-    df = data["Overall"].copy()
-    df["diff"] = df[COL_CHAT] - df[COL_QUEST]
-    eq = np.isclose(df["diff"], 0)
-    lower, equal, higher = df[(df["diff"] < 0) & ~eq], df[eq], df[(df["diff"] > 0) & ~eq]
-    mn, mx = df.loc[df["diff"].idxmin()], df.loc[df["diff"].idxmax()]
-    print("\nOverall score, chatbot − questionnaire, per respondent")
-    print(f"  lower:  {len(lower)}")
-    print(f"  equal:  {len(equal)} {', '.join(equal[COL_ID])}")
-    print(f"  higher: {len(higher)} {', '.join(higher[COL_ID])}")
-    print(f"  range:  {mn['diff']:+.2f} ({mn[COL_ID]}) to {mx['diff']:+.2f} ({mx[COL_ID]})")
-    if COL_ROLE in df:
-        by_role = df.groupby(COL_ROLE).agg(
-            n=(COL_ID, "count"),
-            mean_difference=("diff", "mean"),
-            chatbot_mean=(COL_CHAT, "mean"),
-            questionnaire_mean=(COL_QUEST, "mean"))
-        print("\nOverall score by role")
-        print(by_role.round(2).to_string())
+overall = scores[scores["dimension"] == "Overall"].reset_index(drop=True)
+overall["diff"] = overall["chatbot"] - overall["questionnaire"]
+equal = np.isclose(overall["diff"], 0)
+lower = overall[(overall["diff"] < 0) & ~equal]
+higher = overall[(overall["diff"] > 0) & ~equal]
+lowest, highest = overall.loc[overall["diff"].idxmin()], overall.loc[overall["diff"].idxmax()]
+print("\nOverall score, chatbot − questionnaire, per respondent")
+print(f"  lower:  {len(lower)}")
+print(f"  equal:  {equal.sum()} {', '.join(overall[equal]['respondent'])}")
+print(f"  higher: {len(higher)} {', '.join(higher['respondent'])}")
+print(f"  range:  {lowest['diff']:+.2f} ({lowest['respondent']}) to "
+      f"{highest['diff']:+.2f} ({highest['respondent']})")
+
+by_role = overall.groupby("role").agg(
+    n=("respondent", "count"),
+    mean_difference=("diff", "mean"),
+    chatbot_mean=("chatbot", "mean"),
+    questionnaire_mean=("questionnaire", "mean"))
+print("\nOverall score by role")
+print(by_role.round(2).to_string())
