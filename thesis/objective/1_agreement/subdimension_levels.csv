@@ -1,0 +1,157 @@
+respondent,role,position,dimension,subdimension,chatbot,questionnaire,chatbot_insufficient_evidence,questionnaire_insufficient_evidence
+R01,technical,0,Data,Discoverability,2,2,0,0
+R01,technical,1,Data,Ownership and Stewardship,2,2,1,0
+R01,technical,2,Data,Quality,2,2,1,0
+R01,technical,3,People,Culture,3,5,1,0
+R01,technical,4,People,Talent,3,2,1,0
+R01,technical,5,People,Training,2,5,1,0
+R01,technical,6,Strategy,AI Ambition,4,5,0,0
+R01,technical,7,Strategy,Objectives and Alignment,2,5,1,0
+R01,technical,8,Strategy,Use Case Prioritization,2,2,1,0
+R01,technical,9,Technology,Infrastructure,3,3,1,0
+R01,technical,10,Technology,Technology Sourcing,2,5,0,0
+R01,technical,11,Technology,Security and Scalability,2,2,1,0
+R02,technical,0,Data,Discoverability,2,2,0,0
+R02,technical,1,Data,Ownership and Stewardship,2,2,1,0
+R02,technical,2,Data,Quality,3,2,1,0
+R02,technical,3,People,Culture,4,2,0,0
+R02,technical,4,People,Talent,4,2,0,0
+R02,technical,5,People,Training,5,2,0,0
+R02,technical,6,Strategy,AI Ambition,3,2,0,0
+R02,technical,7,Strategy,Objectives and Alignment,2,2,1,0
+R02,technical,8,Strategy,Use Case Prioritization,2,2,1,0
+R02,technical,9,Technology,Infrastructure,3,2,1,0
+R02,technical,10,Technology,Technology Sourcing,3,4,1,0
+R02,technical,11,Technology,Security and Scalability,3,3,1,0
+R03,technical,0,Data,Discoverability,1,2,1,0
+R03,technical,1,Data,Ownership and Stewardship,0,2,1,0
+R03,technical,2,Data,Quality,3,0,1,1
+R03,technical,3,People,Culture,3,4,1,0
+R03,technical,4,People,Talent,2,2,1,0
+R03,technical,5,People,Training,2,4,1,0
+R03,technical,6,Strategy,AI Ambition,2,5,1,0
+R03,technical,7,Strategy,Objectives and Alignment,2,2,1,0
+R03,technical,8,Strategy,Use Case Prioritization,2,2,1,0
+R03,technical,9,Technology,Infrastructure,3,2,0,0
+R03,technical,10,Technology,Technology Sourcing,3,4,1,0
+R03,technical,11,Technology,Security and Scalability,3,2,1,0
+R04,business,0,Data,Discoverability,2,2,1,0
+R04,business,1,Data,Ownership and Stewardship,1,1,1,0
+R04,business,2,Data,Quality,1,2,1,0
+R04,business,3,People,Culture,2,3,1,0
+R04,business,4,People,Talent,2,3,1,0
+R04,business,5,People,Training,0,3,1,0
+R04,business,6,Strategy,AI Ambition,2,2,0,0
+R04,business,7,Strategy,Objectives and Alignment,2,3,0,0
+R04,business,8,Strategy,Use Case Prioritization,2,3,1,0
+R04,business,9,Technology,Infrastructure,2,2,0,0
+R04,business,10,Technology,Technology Sourcing,2,2,1,0
+R04,business,11,Technology,Security and Scalability,2,3,1,0
+R06,business,0,Data,Discoverability,2,2,1,0
+R06,business,1,Data,Ownership and Stewardship,1,2,1,0
+R06,business,2,Data,Quality,3,2,1,0
+R06,business,3,People,Culture,3,3,1,0
+R06,business,4,People,Talent,2,2,1,0
+R06,business,5,People,Training,2,2,1,0
+R06,business,6,Strategy,AI Ambition,2,1,0,0
+R06,business,7,Strategy,Objectives and Alignment,1,2,1,0
+R06,business,8,Strategy,Use Case Prioritization,2,2,0,0
+R06,business,9,Technology,Infrastructure,3,2,1,0
+R06,business,10,Technology,Technology Sourcing,3,3,1,0
+R06,business,11,Technology,Security and Scalability,2,3,1,0
+R07,technical,0,Data,Discoverability,1,2,0,0
+R07,technical,1,Data,Ownership and Stewardship,2,2,1,0
+R07,technical,2,Data,Quality,1,2,1,0
+R07,technical,3,People,Culture,2,3,1,0
+R07,technical,4,People,Talent,2,2,1,0
+R07,technical,5,People,Training,2,3,1,0
+R07,technical,6,Strategy,AI Ambition,2,2,0,0
+R07,technical,7,Strategy,Objectives and Alignment,2,3,0,0
+R07,technical,8,Strategy,Use Case Prioritization,2,2,0,0
+R07,technical,9,Technology,Infrastructure,2,2,1,0
+R07,technical,10,Technology,Technology Sourcing,2,4,1,0
+R07,technical,11,Technology,Security and Scalability,3,3,1,0
+R08,technical,0,Data,Discoverability,2,3,0,0
+R08,technical,1,Data,Ownership and Stewardship,3,2,1,0
+R08,technical,2,Data,Quality,3,3,1,0
+R08,technical,3,People,Culture,4,4,0,0
+R08,technical,4,People,Talent,2,3,1,0
+R08,technical,5,People,Training,3,3,1,0
+R08,technical,6,Strategy,AI Ambition,3,3,1,0
+R08,technical,7,Strategy,Objectives and Alignment,2,2,1,0
+R08,technical,8,Strategy,Use Case Prioritization,3,3,1,0
+R08,technical,9,Technology,Infrastructure,3,3,1,0
+R08,technical,10,Technology,Technology Sourcing,3,0,1,1
+R08,technical,11,Technology,Security and Scalability,3,3,1,0
+R09,technical,0,Data,Discoverability,3,3,1,0
+R09,technical,1,Data,Ownership and Stewardship,2,5,0,0
+R09,technical,2,Data,Quality,3,4,1,0
+R09,technical,3,People,Culture,2,5,1,0
+R09,technical,4,People,Talent,3,4,1,0
+R09,technical,5,People,Training,2,4,1,0
+R09,technical,6,Strategy,AI Ambition,2,3,1,0
+R09,technical,7,Strategy,Objectives and Alignment,3,3,1,0
+R09,technical,8,Strategy,Use Case Prioritization,1,2,1,0
+R09,technical,9,Technology,Infrastructure,2,4,0,0
+R09,technical,10,Technology,Technology Sourcing,3,4,1,0
+R09,technical,11,Technology,Security and Scalability,3,4,1,0
+R10,business,0,Data,Discoverability,2,2,1,0
+R10,business,1,Data,Ownership and Stewardship,3,2,1,0
+R10,business,2,Data,Quality,2,2,1,0
+R10,business,3,People,Culture,2,5,0,0
+R10,business,4,People,Talent,2,4,0,0
+R10,business,5,People,Training,2,3,1,0
+R10,business,6,Strategy,AI Ambition,3,2,1,0
+R10,business,7,Strategy,Objectives and Alignment,3,2,1,0
+R10,business,8,Strategy,Use Case Prioritization,2,2,1,0
+R10,business,9,Technology,Infrastructure,3,2,0,0
+R10,business,10,Technology,Technology Sourcing,3,3,1,0
+R10,business,11,Technology,Security and Scalability,3,3,1,0
+R11,business,0,Data,Discoverability,1,1,0,0
+R11,business,1,Data,Ownership and Stewardship,2,1,1,0
+R11,business,2,Data,Quality,0,2,1,0
+R11,business,3,People,Culture,3,3,1,0
+R11,business,4,People,Talent,2,2,0,0
+R11,business,5,People,Training,3,4,1,0
+R11,business,6,Strategy,AI Ambition,1,1,0,0
+R11,business,7,Strategy,Objectives and Alignment,1,1,1,0
+R11,business,8,Strategy,Use Case Prioritization,2,2,1,0
+R11,business,9,Technology,Infrastructure,2,1,1,0
+R11,business,10,Technology,Technology Sourcing,2,3,1,0
+R11,business,11,Technology,Security and Scalability,2,0,1,1
+R12,business,0,Data,Discoverability,2,3,1,0
+R12,business,1,Data,Ownership and Stewardship,0,2,1,0
+R12,business,2,Data,Quality,0,0,1,1
+R12,business,3,People,Culture,3,3,1,0
+R12,business,4,People,Talent,3,3,1,0
+R12,business,5,People,Training,2,4,1,0
+R12,business,6,Strategy,AI Ambition,0,4,1,0
+R12,business,7,Strategy,Objectives and Alignment,2,0,1,1
+R12,business,8,Strategy,Use Case Prioritization,0,2,1,0
+R12,business,9,Technology,Infrastructure,3,2,1,0
+R12,business,10,Technology,Technology Sourcing,2,2,1,0
+R12,business,11,Technology,Security and Scalability,0,4,1,0
+R13,business,0,Data,Discoverability,2,2,0,0
+R13,business,1,Data,Ownership and Stewardship,1,2,1,0
+R13,business,2,Data,Quality,0,2,1,0
+R13,business,3,People,Culture,3,5,1,0
+R13,business,4,People,Talent,2,3,1,0
+R13,business,5,People,Training,2,5,1,0
+R13,business,6,Strategy,AI Ambition,2,1,1,0
+R13,business,7,Strategy,Objectives and Alignment,1,1,1,0
+R13,business,8,Strategy,Use Case Prioritization,2,2,1,0
+R13,business,9,Technology,Infrastructure,3,2,0,0
+R13,business,10,Technology,Technology Sourcing,3,4,1,0
+R13,business,11,Technology,Security and Scalability,2,3,1,0
+R14,business,0,Data,Discoverability,2,3,0,0
+R14,business,1,Data,Ownership and Stewardship,2,2,1,0
+R14,business,2,Data,Quality,0,2,1,0
+R14,business,3,People,Culture,3,3,1,0
+R14,business,4,People,Talent,3,3,1,0
+R14,business,5,People,Training,2,4,1,0
+R14,business,6,Strategy,AI Ambition,3,3,1,0
+R14,business,7,Strategy,Objectives and Alignment,2,3,1,0
+R14,business,8,Strategy,Use Case Prioritization,1,0,1,1
+R14,business,9,Technology,Infrastructure,3,2,1,0
+R14,business,10,Technology,Technology Sourcing,3,3,1,0
+R14,business,11,Technology,Security and Scalability,3,3,1,0

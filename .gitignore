@@ -12,4 +12,5 @@ python_modules/
 # Study results with respondents' free-text answers: never commit
 thesis/metrics_results.md
 thesis/metrics_without_*.md
+thesis/subjective/2_direct_comparison/free_texts.csv
 DECISIONS.md

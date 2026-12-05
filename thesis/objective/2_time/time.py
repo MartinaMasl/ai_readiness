@@ -1,19 +1,18 @@
 """
-Table 4.5 – Active time per format (minutes), plus role figures.
-
-Input: one CSV, one row per respondent, with columns
-    respondent, role, chatbot, questionnaire   (minutes)
-
+Input csv
 Test: two-sided Wilcoxon signed-rank test for paired samples,
 normal approximation with continuity and tie correction (numiqo settings).
 Effect size: r = |z| / sqrt(N), z without continuity correction.
-
 Required packages:  pip install pandas scipy
 """
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from scipy import stats
 from scipy.stats import rankdata, norm
+
+HERE = Path(__file__).parent       # CSV files are read from the script's folder
 
 # ============ SETTINGS ============
 FILE = "time.csv"
@@ -21,9 +20,8 @@ COL_ID = "respondent"
 COL_ROLE = "role"
 COL_CHAT = "chatbot"
 COL_QUEST = "questionnaire"
-CSV_SEP = ","                    # ";" if Excel exported with semicolons
-CSV_DECIMAL = "."                # "," if decimals use commas
-# ==================================
+CSV_SEP = ","                  
+CSV_DECIMAL = "."                
 
 
 def wilcoxon_normal(a, b):
@@ -50,7 +48,7 @@ def med_range(x):
     return f"{np.median(x):.2f} [{np.min(x):.2f}–{np.max(x):.2f}]"
 
 
-df = pd.read_csv(FILE, sep=CSV_SEP, decimal=CSV_DECIMAL)
+df = pd.read_csv(HERE / FILE, sep=CSV_SEP, decimal=CSV_DECIMAL)
 for c in (COL_CHAT, COL_QUEST):
     df[c] = pd.to_numeric(df[c], errors="coerce")
 n_all = len(df)

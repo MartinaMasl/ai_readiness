@@ -1,0 +1,14 @@
+respondent,role,format_order,preference,more_accurate_report
+R01,technical,chatbot_first,conversation,both equally
+R02,technical,questionnaire_first,questionnaire,conversation report
+R03,technical,chatbot_first,conversation,both equally
+R04,business,chatbot_first,conversation,conversation report
+R06,business,chatbot_first,conversation,both equally
+R07,technical,questionnaire_first,conversation,questionnaire report
+R08,technical,chatbot_first,questionnaire,neither
+R09,technical,questionnaire_first,questionnaire,both equally
+R10,business,questionnaire_first,no preference,both equally
+R11,business,chatbot_first,questionnaire,both equally
+R12,business,questionnaire_first,conversation,conversation report
+R13,business,chatbot_first,no preference,conversation report
+R14,business,questionnaire_first,conversation,both equally

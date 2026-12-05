@@ -1,0 +1,14 @@
+respondent,role,questions,follow_ups,clarifications,redirects,messages,words,follow_up_subdimensions,budget_used_dimensions
+R01,technical,20,8,0,0,20,501,8,4
+R02,technical,20,8,0,0,20,1090,8,4
+R03,technical,18,6,0,0,18,350,6,3
+R04,business,20,8,0,0,20,398,8,4
+R06,business,20,8,0,0,20,226,8,4
+R07,technical,20,7,1,0,20,682,7,3
+R08,technical,20,8,0,0,20,491,8,4
+R09,technical,21,8,1,0,21,477,8,4
+R10,business,20,8,0,0,20,714,8,4
+R11,business,21,8,1,0,21,249,8,4
+R12,business,19,6,1,0,19,157,6,2
+R13,business,19,7,0,0,19,345,7,3
+R14,business,20,7,1,0,20,481,7,3

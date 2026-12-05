@@ -1,0 +1,53 @@
+respondent,role,format_order,item,construct,chatbot,questionnaire,content_version
+R01,technical,chatbot_first,1,ease of use,7,7,0.4
+R02,technical,questionnaire_first,1,ease of use,3,7,0.4
+R03,technical,chatbot_first,1,ease of use,7,7,0.4
+R04,business,chatbot_first,1,ease of use,7,7,0.4
+R06,business,chatbot_first,1,ease of use,6,6,0.4
+R07,technical,questionnaire_first,1,ease of use,6,5,0.4
+R08,technical,chatbot_first,1,ease of use,6,6,0.4
+R09,technical,questionnaire_first,1,ease of use,6,7,0.4
+R10,business,questionnaire_first,1,ease of use,3,4,0.4
+R11,business,chatbot_first,1,ease of use,5,6,0.4
+R12,business,questionnaire_first,1,ease of use,5,4,0.4
+R13,business,chatbot_first,1,ease of use,6,5,0.4
+R14,business,questionnaire_first,1,ease of use,5,6,0.4
+R01,technical,chatbot_first,2,perceived effort,7,7,0.4
+R02,technical,questionnaire_first,2,perceived effort,3,7,0.4
+R03,technical,chatbot_first,2,perceived effort,7,7,0.4
+R04,business,chatbot_first,2,perceived effort,5,7,0.4
+R06,business,chatbot_first,2,perceived effort,6,6,0.4
+R07,technical,questionnaire_first,2,perceived effort,5,5,0.4
+R08,technical,chatbot_first,2,perceived effort,4,6,0.4
+R09,technical,questionnaire_first,2,perceived effort,4,7,0.4
+R10,business,questionnaire_first,2,perceived effort,3,3,0.4
+R11,business,chatbot_first,2,perceived effort,6,3,0.4
+R12,business,questionnaire_first,2,perceived effort,5,3,0.4
+R13,business,chatbot_first,2,perceived effort,6,5,0.4
+R14,business,questionnaire_first,2,perceived effort,4,5,0.4
+R01,technical,chatbot_first,3,expressiveness,6,5,0.4
+R02,technical,questionnaire_first,3,expressiveness,6,5,0.4
+R03,technical,chatbot_first,3,expressiveness,7,5,0.4
+R04,business,chatbot_first,3,expressiveness,5,6,0.4
+R06,business,chatbot_first,3,expressiveness,6,6,0.4
+R07,technical,questionnaire_first,3,expressiveness,5,3,0.4
+R08,technical,chatbot_first,3,expressiveness,5,5,0.4
+R09,technical,questionnaire_first,3,expressiveness,5,5,0.4
+R10,business,questionnaire_first,3,expressiveness,4,3,0.4
+R11,business,chatbot_first,3,expressiveness,3,3,0.4
+R12,business,questionnaire_first,3,expressiveness,3,3,0.4
+R13,business,chatbot_first,3,expressiveness,5,5,0.4
+R14,business,questionnaire_first,3,expressiveness,5,5,0.4
+R01,technical,chatbot_first,4,perceived report accuracy,5,6,0.4
+R02,technical,questionnaire_first,4,perceived report accuracy,6,6,0.4
+R03,technical,chatbot_first,4,perceived report accuracy,7,6,0.4
+R04,business,chatbot_first,4,perceived report accuracy,5,5,0.4
+R06,business,chatbot_first,4,perceived report accuracy,7,7,0.4
+R07,technical,questionnaire_first,4,perceived report accuracy,2,5,0.4
+R08,technical,chatbot_first,4,perceived report accuracy,4,4,0.4
+R09,technical,questionnaire_first,4,perceived report accuracy,5,5,0.4
+R10,business,questionnaire_first,4,perceived report accuracy,6,5,0.4
+R11,business,chatbot_first,4,perceived report accuracy,6,6,0.4
+R12,business,questionnaire_first,4,perceived report accuracy,4,4,0.4
+R13,business,chatbot_first,4,perceived report accuracy,5,5,0.4
+R14,business,questionnaire_first,4,perceived report accuracy,5,5,0.4

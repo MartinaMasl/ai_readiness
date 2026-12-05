@@ -2,8 +2,9 @@
 Table 4.4 – Dimension and overall scores by format, plus the
 respondent-level and role figures for the overall score.
 
-Input: one CSV per dimension, one row per respondent, with columns
-    respondent, role, chatbot, questionnaire
+Input: dimension_scores.csv (from dimension_scores.sql), one row per
+respondent and dimension, with columns
+    respondent, role, dimension, chatbot, questionnaire
 
 Test: two-sided Wilcoxon signed-rank test for paired samples,
 normal approximation with continuity and tie correction, zero
@@ -13,19 +14,19 @@ N = number of pairs.
 
 Required packages:  pip install pandas scipy
 """
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from scipy import stats
 from scipy.stats import rankdata, norm
 
+HERE = Path(__file__).parent       # CSV files are read from the script's folder
+
 # ============ SETTINGS ============
-FILES = {                        # row label -> CSV path
-    "Data": "data_score.csv",
-    "People": "people_score.csv",
-    "Strategy": "strategy_score.csv",
-    "Technology": "technology_score.csv",
-    "Overall": "overall_score.csv",
-}
+FILE = "dimension_scores.csv"
+DIMENSIONS = ["Data", "People", "Strategy", "Technology", "Overall"]   # table rows, in order
+COL_DIM = "dimension"
 COL_ID = "respondent"
 COL_ROLE = "role"
 COL_CHAT = "chatbot"
@@ -39,14 +40,15 @@ def to_level(score):
     return np.floor(score + 1e-9)
 
 
-def load(path):
-    df = pd.read_csv(path, sep=CSV_SEP, decimal=CSV_DECIMAL)
+def load(dimension):
+    df = pd.read_csv(HERE / FILE, sep=CSV_SEP, decimal=CSV_DECIMAL)
+    df = df[df[COL_DIM] == dimension].reset_index(drop=True)
     for c in (COL_CHAT, COL_QUEST):
         df[c] = pd.to_numeric(df[c], errors="coerce")
     n = len(df)
     df = df.dropna(subset=[COL_CHAT, COL_QUEST]).reset_index(drop=True)
     if len(df) < n:
-        print(f"! {path}: dropped {n - len(df)} incomplete pair(s)")
+        print(f"! {dimension}: dropped {n - len(df)} incomplete pair(s)")
     return df
 
 
@@ -77,8 +79,8 @@ def med_range(x):
 
 
 rows, data = [], {}
-for label, path in FILES.items():
-    df = load(path)
+for label in DIMENSIONS:
+    df = load(label)
     data[label] = df
     a, b = df[COL_CHAT].to_numpy(), df[COL_QUEST].to_numpy()
     p, r = wilcoxon_normal(a, b)
@@ -94,7 +96,7 @@ for label, path in FILES.items():
     })
 
 table = pd.DataFrame(rows)
-k = len(FILES)
+k = len(DIMENSIONS)
 sig = table.loc[table["_p"] < ALPHA / k, ""].tolist()
 
 pd.set_option("display.width", 200)
